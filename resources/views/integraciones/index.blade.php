@@ -1,0 +1,9 @@
+@extends('layouts.app')
+@section('title', 'Integraciones API')
+@section('heading', 'Integraciones externas')
+@section('content')
+<p class="muted intro-copy">Servicios externos utilizados por Distribuidora Danna. Las consultas usan timeout, manejo de errores y caché durante 10 minutos.</p>
+<div class="integration-grid"><section class="panel integration-card"><span class="integration-icon">⌖</span><span class="eyebrow">API COLOMBIA</span><h3>Departamentos y ciudades</h3><p class="muted">Alimenta los selectores de dirección al registrar clientes.</p>@if($departamentos)<div class="integration-result"><strong>{{ count($departamentos) }}</strong><span>departamentos recibidos</span></div><span class="status confirmado">Servicio disponible</span>@else<div class="integration-warning">No fue posible consultar el servicio. El sistema permite ingresar la dirección manualmente.</div>@endif</section>
+<section class="panel integration-card"><span class="integration-icon">＄</span><span class="eyebrow">DATOS ABIERTOS · COLOMBIA</span><h3>Tasa Representativa del Mercado</h3><p class="muted">Convierte los precios del catálogo de COP a USD como referencia comercial.</p>@if($trm)<div class="trm-value">${{ number_format($trm['valor'], 2, ',', '.') }} <small>COP / USD</small></div><p class="muted small-copy">Vigencia: {{ $trm['vigenciadesde'] ?? 'No disponible' }}</p><span class="status confirmado">Servicio disponible</span>@else<div class="integration-warning">No fue posible consultar la TRM. Intenta nuevamente más tarde.</div>@endif</section></div>
+<div class="panel note-panel"><b>Cómo funciona:</b> los servicios se consultan desde clases Service (`ColombiaService` y `TrmService`), sus URL están en `.env` y la respuesta se almacena con `Cache::remember` durante 10 minutos.</div>
+@endsection

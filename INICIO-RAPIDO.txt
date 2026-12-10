@@ -1,0 +1,14 @@
+DISTRIBUIDORA DANNA - INICIO RAPIDO
+
+1) Instala PHP 8.2+ y Composer.
+2) Abre PowerShell en esta carpeta.
+3) composer install
+4) Copy-Item .env.example .env
+5) php artisan key:generate
+6) Crea la BD distribuidora-Danna en phpMyAdmin y configura .env
+7) php artisan migrate --seed
+8) php artisan serve
+9) Abre http://127.0.0.1:8000
+
+Usuario: admin@danna.local | Clave: Danna123!
+Lee README.md para instalar, probar en Postman y revisar los endpoints.
